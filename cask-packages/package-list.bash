@@ -2,13 +2,8 @@
 
 package_list=(\
   '1password' \
-  'cap' \
-  'gcloud-cli' \
   'google-chrome' \
-  'granola' \
-  'microsoft-teams' \
-  'visual-studio-code' \
-  'zoom' \
+  'zed' \
 )
 
 export package_list

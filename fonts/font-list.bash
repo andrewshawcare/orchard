@@ -12,7 +12,6 @@ font_list=(\
   'font-terminus' \
   'font-mononoki' \
   'font-hack' \
-  'font-pt-mono' \
   'font-oxygen-mono' \
   'font-anonymous-pro' \
 )

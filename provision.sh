@@ -6,6 +6,7 @@ install_scripts=(
   brew
   brew-packages
   cask-packages
+  fonts
   dockutil
   dock
   mac-app-store
