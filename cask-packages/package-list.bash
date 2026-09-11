@@ -2,6 +2,7 @@
 
 package_list=(\
   '1password' \
+  'claude' \
   'google-chrome' \
   'zed' \
 )
