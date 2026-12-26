@@ -1,0 +1,34 @@
+{
+  "dock": {
+    "autoHide": true,
+    "showRecents": false,
+    "remove": [
+      "Safari",
+      "Messages",
+      "Maps",
+      "Photos",
+      "FaceTime",
+      "Phone",
+      "Contacts",
+      "Reminders",
+      "Notes",
+      "TV",
+      "Music",
+      "Games",
+      "App Store",
+      "iPhone Mirroring",
+      "System Settings"
+    ]
+  },
+  "keyboard": {
+    "repeat": 2,
+    "initialRepeat": 15
+  },
+  "mouse": {
+    "speed": 3
+  },
+  "trackpad": {
+    "speed": 3,
+    "tapToClick": true
+  }
+}

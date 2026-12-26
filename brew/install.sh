@@ -1,12 +1,16 @@
 #!/bin/bash
-# Source this script so the rest of provisioning sees Homebrew on the first run.
-if ! command -v brew >/dev/null; then
+# Run in the caller's shell so brew is available immediately after installation.
+ensure_homebrew() {
+  if command -v brew >/dev/null; then
+    return
+  fi
   if [[ ! -x /opt/homebrew/bin/brew ]]; then
+    local installer
     installer=$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)
     /bin/bash -c "$installer"
   fi
-  shellenv='eval "$(/opt/homebrew/bin/brew shellenv)"'
-  grep -Fqx "$shellenv" "$HOME/.zprofile" 2>/dev/null || printf '\n%s\n' "$shellenv" >> "$HOME/.zprofile"
-  eval "$shellenv"
-fi
-brew analytics off
+  # shellcheck disable=SC2016  # Store the command for future login shells.
+  local setup='eval "$(/opt/homebrew/bin/brew shellenv)"'
+  grep -Fqx "$setup" "$HOME/.zprofile" 2>/dev/null || printf '\n%s\n' "$setup" >> "$HOME/.zprofile"
+  eval "$setup"
+}

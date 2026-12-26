@@ -1,0 +1,43 @@
+#!/bin/bash
+set -euo pipefail
+
+tool=${0##*/}
+echo "$tool $*" >> "$HOME/log"
+case $tool in
+  brew)
+    if [[ $* == 'install node' ]]; then
+      ln -s "$NODE_BINARY" "$HOME/bin/node"
+    fi
+    if [[ $1 == bundle && $2 == install ]]; then
+      if [[ -n ${REPLACE_PROFILE-} ]]; then
+        echo '{}' > "$REPLACE_PROFILE"
+      fi
+      exit "${BUNDLE_STATUS-0}"
+    fi
+    ;;
+  defaults)
+    # On macOS exercise Apple's defaults against disposable plists.
+    if [[ -x /usr/bin/defaults ]]; then
+      exec /usr/bin/defaults "$1" "$HOME/$2" "${@:3}"
+    fi
+    if [[ $1 == write ]]; then
+      case "$5" in
+        true) echo 1 ;;
+        false) echo 0 ;;
+        *) echo "$5" ;;
+      esac > "$HOME/$2.$3"
+    else
+      cat "$HOME/$2.$3"
+    fi
+    ;;
+  dockutil)
+    case "$1" in
+      --list) cat "$HOME/icons" ;;
+      --remove)
+        [[ $# == 3 && $2 == 'App Store' && $3 == --no-restart ]] || exit 13
+        : > "$HOME/icons"
+        ;;
+    esac
+    ;;
+  curl) exit 99 ;;
+esac

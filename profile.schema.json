@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["dock", "keyboard", "mouse", "trackpad"],
+  "properties": {
+    "dock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["autoHide", "showRecents", "remove"],
+      "properties": {
+        "autoHide": { "type": "boolean" },
+        "showRecents": { "type": "boolean" },
+        "remove": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^-\\s\\u0000-\\u001f\\u007f][^\\u0000-\\u001f\\u007f]*$",
+            "not": { "enum": ["all", "spacer-tiles"] }
+          }
+        }
+      }
+    },
+    "keyboard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repeat", "initialRepeat"],
+      "properties": {
+        "repeat": { "$ref": "#/definitions/delay" },
+        "initialRepeat": { "$ref": "#/definitions/delay" }
+      }
+    },
+    "mouse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["speed"],
+      "properties": { "speed": { "$ref": "#/definitions/speed" } }
+    },
+    "trackpad": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["speed", "tapToClick"],
+      "properties": {
+        "speed": { "$ref": "#/definitions/speed" },
+        "tapToClick": { "type": "boolean" }
+      }
+    }
+  },
+  "definitions": {
+    "delay": { "type": "integer", "minimum": 1, "maximum": 120 },
+    "speed": { "type": "number", "minimum": 0, "maximum": 3 }
+  }
+}
