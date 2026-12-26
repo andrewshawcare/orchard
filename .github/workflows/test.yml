@@ -1,0 +1,20 @@
+name: Orchard checks
+on: push
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: brew bundle list --all --file=Brewfile
+      - run: brew install bats-core shellcheck
+      - run: npm ci --ignore-scripts
+      - run: ./lint.sh
+      - run: npm test

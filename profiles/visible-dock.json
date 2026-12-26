@@ -1,0 +1,18 @@
+{
+  "dock": {
+    "autoHide": false,
+    "showRecents": true,
+    "remove": []
+  },
+  "keyboard": {
+    "repeat": 2,
+    "initialRepeat": 15
+  },
+  "mouse": {
+    "speed": 3
+  },
+  "trackpad": {
+    "speed": 3,
+    "tapToClick": true
+  }
+}

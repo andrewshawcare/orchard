@@ -1,3 +1,4 @@
-#!/bin/bash -euo pipefail
-
-find . -type f -name '*.sh' -print0 | xargs -0 shellcheck
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+shellcheck -x ./*.sh ./*/*.sh test/*.bats test/fake-mac

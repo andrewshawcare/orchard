@@ -1,0 +1,11 @@
+{
+  "name": "orchard",
+  "private": true,
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "test": "bats test"
+  },
+  "dependencies": {
+    "schema-once": "0.7.0"
+  }
+}
