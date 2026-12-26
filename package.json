@@ -6,6 +6,6 @@
     "test": "bats test"
   },
   "dependencies": {
-    "schema-once": "0.7.0"
+    "schema-once": "0.8.0"
   }
 }
