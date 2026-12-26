@@ -21,11 +21,14 @@ case $tool in
       exec /usr/bin/defaults "$1" "$HOME/$2" "${@:3}"
     fi
     if [[ $1 == write ]]; then
+      echo "Type is ${4#-}" > "$HOME/$2.$3.type"
       case "$5" in
         true) echo 1 ;;
         false) echo 0 ;;
         *) echo "$5" ;;
       esac > "$HOME/$2.$3"
+    elif [[ $1 == read-type ]]; then
+      cat "$HOME/$2.$3.type"
     else
       cat "$HOME/$2.$3"
     fi

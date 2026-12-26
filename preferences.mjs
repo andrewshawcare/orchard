@@ -7,16 +7,16 @@ const apply = process.argv[2] === "apply";
 
 // Keep the macOS domains, keys and types here. Profiles supply only values.
 const settings = [
-  ["com.apple.dock", "autohide", "bool", dock.autoHide],
-  ["com.apple.dock", "show-recents", "bool", dock.showRecents],
-  ["-globalDomain", "KeyRepeat", "int", keyboard.repeat],
-  ["-globalDomain", "InitialKeyRepeat", "int", keyboard.initialRepeat],
+  ["com.apple.dock", "autohide", "boolean", dock.autoHide],
+  ["com.apple.dock", "show-recents", "boolean", dock.showRecents],
+  ["-globalDomain", "KeyRepeat", "integer", keyboard.repeat],
+  ["-globalDomain", "InitialKeyRepeat", "integer", keyboard.initialRepeat],
   ["-globalDomain", "com.apple.mouse.scaling", "float", mouse.speed],
   ["-globalDomain", "com.apple.trackpad.scaling", "float", trackpad.speed],
-  ["com.apple.AppleMultitouchTrackpad", "Clicking", "bool", trackpad.tapToClick],
+  ["com.apple.AppleMultitouchTrackpad", "Clicking", "boolean", trackpad.tapToClick],
   ["com.apple.finder", "NewWindowTarget", "string", "PfHm"],
-  ["com.apple.screensaver", "askForPassword", "bool", true],
-  ["com.apple.screensaver", "askForPasswordDelay", "int", 0],
+  ["com.apple.screensaver", "askForPassword", "boolean", true],
+  ["com.apple.screensaver", "askForPasswordDelay", "integer", 0],
 ];
 
 function run(command, ...args) {
@@ -40,12 +40,13 @@ if (apply) {
 }
 
 for (const [domain, key, type, value] of settings) {
+  const actualType = run("defaults", "read-type", domain, key).split(" ").at(-1);
   const actual = run("defaults", "read", domain, key);
   const matches = type === "float"
     ? actual !== "" && Math.fround(Number(actual)) === Math.fround(value)
-    : actual === String(type === "bool" ? Number(value) : value);
-  if (!matches) {
-    console.error(`${domain} ${key}: expected ${value}, got ${actual}`);
+    : actual === String(type === "boolean" ? Number(value) : value);
+  if (actualType !== type || !matches) {
+    console.error(`${domain} ${key}: expected ${type} ${value}, got ${actualType} ${actual}`);
     process.exitCode = 1;
   }
 }

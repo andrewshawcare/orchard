@@ -17,10 +17,10 @@ setup() {
   "$root/provision.sh"
   grep -Fx 'brew bundle install --no-upgrade --file=Brewfile' log
   grep -Fx 'brew bundle check --no-upgrade --file=Brewfile' log
-  grep -Fx 'defaults write com.apple.dock autohide -bool true' log
-  grep -Fx 'defaults write com.apple.dock show-recents -bool false' log
-  grep -Fx 'defaults write -globalDomain KeyRepeat -int 2' log
-  grep -Fx 'defaults write com.apple.screensaver askForPasswordDelay -int 0' log
+  grep -Fx 'defaults write com.apple.dock autohide -boolean true' log
+  grep -Fx 'defaults write com.apple.dock show-recents -boolean false' log
+  grep -Fx 'defaults write -globalDomain KeyRepeat -integer 2' log
+  grep -Fx 'defaults write com.apple.screensaver askForPasswordDelay -integer 0' log
   grep -Fx 'dockutil --remove App Store --no-restart' log
   grep -Fx 'killall Dock' log
   : > log
@@ -34,9 +34,9 @@ setup() {
     "$root/profiles/visible-dock.json" > "$REPLACE_PROFILE"
   "$root/provision.sh" 'my settings.json'
   grep -Fx '{}' "$REPLACE_PROFILE"
-  grep -Fx 'defaults write com.apple.dock autohide -bool false' log
+  grep -Fx 'defaults write com.apple.dock autohide -boolean false' log
   grep -Fx 'defaults write -globalDomain com.apple.mouse.scaling -float 1.5' log
-  grep -Fx 'defaults write com.apple.AppleMultitouchTrackpad Clicking -bool false' log
+  grep -Fx 'defaults write com.apple.AppleMultitouchTrackpad Clicking -boolean false' log
   run -1 grep -F 'dockutil' log
   run "$root/test.sh"
   [ "$status" -ne 0 ]
@@ -85,11 +85,19 @@ setup() {
   done
   PATH="$HOME/bin" "$root/provision.sh" "$root/profiles/visible-dock.json"
   [ "$(head -1 log)" = 'brew install node' ]
-  grep -Fx 'defaults write com.apple.dock show-recents -bool true' log
+  grep -Fx 'defaults write com.apple.dock show-recents -boolean true' log
 }
 
 @test "a second run leaves already removed icons alone" {
   "$root/provision.sh"
   "$root/provision.sh"
   [ "$(grep -c 'dockutil --remove' log)" -eq 1 ]
+}
+
+@test "verification rejects a string that looks like the requested number" {
+  "$root/provision.sh"
+  defaults write -globalDomain com.apple.mouse.scaling -string 3
+  run "$root/test.sh"
+  [ "$status" -eq 1 ]
+  [[ $output == *com.apple.mouse.scaling* ]]
 }
