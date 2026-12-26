@@ -1,8 +1,17 @@
-# orchard
-Provisioning scripts for an OSX-based workstation.
+# Orchard
 
-## Getting started
+Provision an Apple Silicon Mac running macOS 26 or later. The `container` formula requires both.
+Install the Command Line Tools if prompted when cloning the repository.
 
-1. Clone the repository on your local machine: `git clone https://github.com/andrewshawcare/orchard.git`.
-2. If prompted, install the Command Line Developer Tools which includes git.
-3. Run `./provision.sh` to provision your machine.
+```sh
+git clone https://github.com/andrewshawcare/orchard.git
+cd orchard
+./provision.sh
+```
+
+Edit [Brewfile](Brewfile) to choose Homebrew packages, casks, fonts and Mac App Store apps.
+Use the numeric App Store ID for each `mas` entry. The list starts empty.
+Orchard installs missing packages without requesting routine upgrades or removing other packages.
+Claude Code keeps its native installer and automatic updates.
+
+Run `./test.sh` to check the installed packages and settings.

@@ -1,26 +1,13 @@
-#!/bin/bash -euo pipefail
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
 
-working_directory=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+source brew/install.sh
+brew bundle install --no-upgrade --file=Brewfile
 
-install_scripts=(
-  brew
-  brew-packages
-  cask-packages
-  fonts
-  dockutil
-  dock
-  mac-app-store
-  finder
-  keyboard
-  mouse
-  trackpad
-  security-and-privacy
-  bats
-  claude-code
-)
-
-for script in "${install_scripts[@]}"; do
-  "${working_directory}/${script}/install.sh"
+export PATH="$HOME/.local/bin:$PATH"
+for script in dock finder keyboard mouse trackpad security-and-privacy claude-code; do
+  "./$script/install.sh"
 done
 
 ./test.sh

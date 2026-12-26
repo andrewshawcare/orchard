@@ -1,15 +1,7 @@
 #!/bin/bash -euo pipefail
 
-working_directory=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-
 defaults write com.apple.dock autohide -boolean true
 defaults write com.apple.dock show-recents -boolean false
-
-if ! command -v dockutil > /dev/null; then
-	pushd "${working_directory}/../dockutil"
-	./install.sh
-	popd
-fi
 
 default_dock_applications_to_remove=(
 	'Safari'
